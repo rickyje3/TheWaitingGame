@@ -37,7 +37,7 @@ namespace Tasks.TaskUI
 
         private void OnEnable()
         {
-
+            PopulateTaskList();
         }
 
         private void Start()

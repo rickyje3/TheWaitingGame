@@ -177,7 +177,7 @@ namespace Utilities.SaveLoad
 
             // Create a list to store the JSON strings of each data.
             var dataList = CreateItemArray(_dataDictionary.Values);
-            var jsonString = JsonUtility.ToJson(dataList);
+            var jsonString = JsonUtility.ToJson(dataList, true);
 
             // Save the JSON array string to the JSON file.
             System.IO.File.WriteAllText(fullFilePath, jsonString);
