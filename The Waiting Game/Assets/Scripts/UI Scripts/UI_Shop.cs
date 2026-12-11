@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
+using System;
 
 public class UI_Shop : MonoBehaviour
 {
@@ -19,7 +20,7 @@ public class UI_Shop : MonoBehaviour
     [SerializeField] private TextMeshProUGUI itemNameText;
     [SerializeField] private TextMeshProUGUI priceText;
     [SerializeField] private TextMeshProUGUI descriptionText;
-    [SerializeField] private Image itemImage;
+    [SerializeField] private RawImage itemImage;
 
     [HideInInspector] public ShopItemUI shopItemUI;
 
@@ -28,6 +29,8 @@ public class UI_Shop : MonoBehaviour
     [SerializeField] private GridPlacementSystem gridPlacementSystem;
 
     [SerializeField] private SoundFeedback soundFeedback;
+
+    public event EventHandler<Item> OnItemSelected;
 
 
     private void Awake()
@@ -145,8 +148,13 @@ public class UI_Shop : MonoBehaviour
         if (descriptionText != null)
             descriptionText.text = item.description;
 
-        if (itemImage != null)
-            itemImage.sprite = item.icon;
+
+        SelectedItem(item);
+    }
+
+    private void SelectedItem(Item item)
+    {
+        OnItemSelected?.Invoke(this, item);
     }
 
     private void CreateItemButton(Item item, int positionIndex)
