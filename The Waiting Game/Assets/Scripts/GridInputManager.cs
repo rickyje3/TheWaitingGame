@@ -34,7 +34,7 @@ public class GridInputManager : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             OnClicked?.Invoke();
-            Debug.Log("Mouse Click from " + GetEntityId());
+            //Debug.Log("Mouse Click from " + GetEntityId());
         }
         if (Input.GetKeyDown(KeyCode.Escape) && mainMenu.isShopOpen)
         {
