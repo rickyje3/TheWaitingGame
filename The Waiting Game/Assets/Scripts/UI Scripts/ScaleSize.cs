@@ -27,19 +27,16 @@ public class ScaleSize : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     // Called once when the resize drag begins
     public void OnBeginDrag(PointerEventData eventData)
     {
-        // Save the current zoom level
         startZoom = cam.orthographicSize;
 
         // Save initial mouse position
         startMouse = eventData.position;
 
-        // Save the current UI scale
-        // This fixes the instant snapping issue
+        // Save the current UI scale to fix snapping
         startUiScale = uiRoot.localScale.x;
     }
 
 
-    // Called continuously while dragging
     public void OnDrag(PointerEventData eventData)
     {
         isScaleDragging = true;
@@ -49,9 +46,6 @@ public class ScaleSize : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
             eventData.position.x - startMouse.x;
 
         // Calculate zoom based on drag distance
-        // Subtracting gives:
-        // drag right = zoom in
-        // drag left = zoom out
         float newZoom =
             startZoom - dragAmount * zoomSpeed;
 
@@ -65,9 +59,10 @@ public class ScaleSize : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         // Apply zoom to camera
         cam.orthographicSize = newZoom;
 
-        // Scale world UI proportionally
+        // Scale ui attached to the ui root proportionally
         UpdateUIScale(newZoom);
     }
+
 
 
     public void OnEndDrag(PointerEventData eventData)
@@ -76,20 +71,14 @@ public class ScaleSize : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     }
 
 
+
     public void UpdateUIScale(float newZoom)
     {
         // Compare old zoom to new zoom
-        // This creates proportional scaling
         float zoomRatio =
             startZoom / newZoom;
 
         // Scale UI relative to the ORIGINAL scale
-        // instead of recalculating from scratch
-        //
-        // This fixes:
-        // - snapping
-        // - incorrect starting scale
-        // - drifting scale values
         float newScale =
             startUiScale * zoomRatio;
 

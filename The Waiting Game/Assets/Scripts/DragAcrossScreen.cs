@@ -16,12 +16,14 @@ public class DragAcrossScreen :
     {
         isMoveDragging = true;
 
+        // Calculate the movement based on drag delta and speed
         Vector3 move = new Vector3(
             -eventData.delta.x * dragSpeed,
             -eventData.delta.y * dragSpeed,
             0f
         );
 
+        //Move the parent camera rig based on drag amount
         cameraRig.position += move;
     }
 
