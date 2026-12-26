@@ -20,7 +20,8 @@ public class UI_Shop : MonoBehaviour
     [SerializeField] private TextMeshProUGUI itemNameText;
     [SerializeField] private TextMeshProUGUI priceText;
     [SerializeField] private TextMeshProUGUI descriptionText;
-    [SerializeField] private RawImage itemImage;
+
+    [SerializeField] private RawImage itemImage; // Used to show the item's and character preview in the shopUI
 
     [HideInInspector] public ShopItemUI shopItemUI;
 
@@ -236,13 +237,6 @@ public class UI_Shop : MonoBehaviour
     {
         ShowCategory(Item.ItemType.Pants);
         categoryToDisplay = Item.ItemType.Pants;
-        RefreshUIScroll();
-    }
-
-    public void ShowShoes()
-    {
-        ShowCategory(Item.ItemType.Shoes);
-        categoryToDisplay = Item.ItemType.Shoes;
         RefreshUIScroll();
     }
 

@@ -33,7 +33,6 @@ public class Item : ScriptableObject
         Hat,
         Shirt,
         Pants,
-        Shoes,
         Accessories,
         Chair,
         Shelf,
